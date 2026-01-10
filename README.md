@@ -50,6 +50,12 @@ Infraestructura orquestada mediante Docker Compose:
 | **Samba** | Almacenamiento | Protocolo SMB para transferencia rápida en LAN. |
 | **WireGuard** | Seguridad | VPN para acceso remoto seguro. |
 
+## 🔌 Gestión y Acceso Remoto
+El servidor opera en modalidad **Headless** (sin monitor ni periféricos). La administración se realiza remotamente:
+* **SSH:** Para gestión de terminal, actualizaciones y Docker.
+* **VNC (RealVNC):** Para acceso al entorno de escritorio gráfico cuando es necesario.
+* **Zero Trust:** Ambas conexiones están protegidas dentro de la VPN (WireGuard) para evitar exponer puertos de gestión a Internet.
+
 ## 6. Arquitectura DNS y Flujo de Red
 
 El núcleo del proyecto es la gestión centralizada del tráfico DNS para garantizar privacidad y seguridad en toda la LAN, sin necesidad de configurar dispositivos individualmente.
