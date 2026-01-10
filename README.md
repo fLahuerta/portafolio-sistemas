@@ -22,7 +22,7 @@ IPS (Fail2Ban): Protección contra fuerza bruta en SSH. Configurado para banear 
 
 VPN (WireGuard): Acceso remoto seguro mediante túnel encriptado, permitiendo gestión y navegación segura (DNS tunneling) desde redes públicas inseguras.
 
-Gestión de Usuarios: Ejecución de contenedores Docker sin privilegios de root (rootless mode) siempre que fue posible para mitigar escapes de contenedor.
+Gestión de permisos: Uso de usuario estándar para la gestión del ciclo de vida de los contenedores, restringiendo el uso interactivo de root.
 
 ## 4. Stack de Observabilidad y Alertas (Prometheus + Grafana)
 
