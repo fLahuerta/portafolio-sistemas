@@ -29,7 +29,7 @@ Gestión de Usuarios: Ejecución de contenedores Docker sin privilegios de root 
 Se ha implementado una solución de monitorización empresarial completa para pasar de un modelo reactivo a uno proactivo:
 
 | Componente | Herramienta | Función en la Infraestructura |
-
+| :--- | :--- | :--- |
 | **Recolección** | **Prometheus** | Base de datos de series temporales. Recolecta métricas del sistema (Node Exporter) y contenedores (cAdvisor). |
 | **Visualización** | **Grafana** | Dashboards personalizados para visualizar consumo de CPU, RAM, temperatura y tráfico de red en tiempo real e histórico. |
 | **Alerting** | **Telegram Bot** | Sistema de notificaciones críticas. Si la CPU supera el umbral de seguridad o un disco se llena, Grafana envía un mensaje instantáneo al móvil del administrador. |
@@ -40,7 +40,7 @@ Se ha implementado una solución de monitorización empresarial completa para pa
 Infraestructura orquestada mediante Docker Compose:
 
 | Servicio | Categoría | Detalles Técnicos |
-
+| :--- | :--- | :--- |
 | **Pi-hole** | Red/Seguridad | DNS Sinkhole con bloqueo de publicidad. Integrado con Unbound. |
 | **Unbound** | Red/Privacidad | Resolver DNS recursivo validando DNSSEC. |
 | **Heimdall** | Experiencia Usuario (UX) | Dashboard centralizado para acceso rápido a todos los servicios internos. |
