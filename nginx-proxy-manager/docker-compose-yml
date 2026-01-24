@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    restart: unless-stopped
+    ports:
+      - '80:80'   # HTTP Público
+      - '81:81'   # Panel Admin (Local)
+      - '443:443' # HTTPS Público
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt

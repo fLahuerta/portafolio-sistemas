@@ -64,9 +64,29 @@ El núcleo del proyecto es la gestión centralizada del tráfico DNS para garant
 * **Pi-hole (Filtro):** Recibe las peticiones, bloquea publicidad y rastreadores (Telemetry).
 * **Unbound (Resolver Recursivo):** Las peticiones permitidas NO se envían a Google (8.8.8.8) ni a la operadora. La Raspberry Pi contacta directamente con los Servidores Raíz (Root Servers) de internet, garantizando que nadie comercialice con el historial de navegación.
 
+
+## 🔒 Mejora de Seguridad: Proxy Inverso y SSL
+**Fecha de implementación:** 25/01/2026
+
+Se ha migrado la infraestructura para usar **Nginx Proxy Manager**, securizando el acceso externo mediante HTTPS y certificados SSL automáticos.
+
+### 🔄 Cambios en la Infraestructura
+1.  **Liberación de Puertos:**
+    * El panel de Pi-hole se ha movido del puerto 80 al **8080** para dejar libre la entrada HTTP estándar.
+2.  **Proxy Inverso (Nginx):**
+    * Gestiona todo el tráfico entrante (puertos 80/443).
+    * Redirecciona subdominios (ej: `nubeprivada.duckdns.org`) a sus contenedores correspondientes.
+3.  **Nextcloud Seguro:**
+    * Se ha eliminado la exposición directa del puerto 8082.
+    * Se han añadido los nuevos dominios SSL a la configuración de `trusted_domains`.
+
+### 🛡️ Firewall y Red
+* **Router:** Redirección exclusiva de puertos 80 y 443 a la Raspberry Pi.
+* **UFW:** Reglas actualizadas para cerrar puertos de servicios internos.
+
 ### Visualización de la Infraestructura
 **Topología de Red:**
 ![Diagrama de Topología](img/topologia-red.png)
 
 **Panel de Control Centralizado (Heimdall):**
-![Dashboard Heimdall](img/heimdall.png)
+![Dashboard Heimdall](img/heimdall-nginx.png)
